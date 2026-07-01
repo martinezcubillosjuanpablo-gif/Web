@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebCraft | Diseño y Desarrollo Web Profesional</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #06b6d4;
+            --whatsapp: #25d366;
+            --whatsapp-dark: #128c7e;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --muted: #64748b;
+            --shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.1), 0 8px 10px -6px rgba(79, 70, 229, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span { color: var(--primary); }
+
+        .btn-contact {
+            background: var(--whatsapp);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-contact:hover {
+            background: var(--whatsapp-dark);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            padding: 160px 5% 100px;
+            background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.08), transparent), #ffffff;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-content h1 {
+            font-size: 46px;
+            line-height: 1.15;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--muted);
+            margin-bottom: 36px;
+        }
+
+        .services {
+            padding: 80px 5%;
+            background-color: var(--light);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .grid-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02), 0 2px 4px -1px rgba(0,0,0,0.02);
+            transition: var(--transition);
+            border: 1px solid #f1f5f9;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* Sección Equipo */
+        .team-section {
+            padding: 80px 5%;
+            background: white;
+        }
+
+        .team-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .team-card {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            min-width: 280px;
+            flex: 1;
+            max-width: 400px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+        }
+
+        .team-avatar {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .team-card h3 {
+            font-size: 20px;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .team-card p {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .cta-section {
+            padding: 100px 5%;
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-container {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section h2 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            color: #94a3b8;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        .phone-link {
+            font-size: 24px;
+            color: var(--whatsapp);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+            background: rgba(37, 211, 102, 0.1);
+            padding: 12px 28px;
+            border-radius: 50px;
+        }
+
+        .phone-link:hover {
+            color: white;
+            background: var(--whatsapp);
+            transform: scale(1.03);
+        }
+
+        footer {
+            background: #090d16;
+            color: #64748b;
+            padding: 30px 5%;
+            text-align: center;
+            font-size: 14px;
+            border-top: 1px solid #1e293b;
+        }
+
+        @media (max-width: 968px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 130px;
+            }
+            .hero img {
+                max-width: 90%;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ SUPERIOR -->
+    <header>
+        <a href="#" class="logo">Web<span>Craft</span></a>
+        <!-- Enlace directo a WhatsApp -->
+        <a href="https://wa.me/573124179844?text=%C2%A1Hola%20Andres%20y%20Juan%20Pablo!%20Me%20interesa%20cotizar%20una%20p%C3%A1gina%20web%20con%20ustedes." target="_blank" class="btn-contact">💬 Escríbenos</a>
+    </header>
+
+    <!-- SECCIÓN PRINCIPAL (HERO) -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Creamos páginas web que <span>impulsan tu negocio</span></h1>
+            <p>Diseños modernos, rápidos y optimizados para celulares. Llevamos tus ideas al mundo digital con la mejor calidad del mercado.</p>
+            <a href="https://wa.me/573124179844?text=%C2%A1Hola%20Andres%20y%20Juan%20Pablo!%20Me%20interesa%20cotizar%20una%20p%C3%A1gina%20web%20con%20ustedes." target="_blank" class="btn-contact" style="padding: 16px 32px; font-size: 16px;">Cotizar mi Web Ahora</a>
+        </div>
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800" alt="Diseño Web Profesional" style="width:100%; border-radius: 20px; box-shadow: var(--shadow);">
+    </section>
+
+    <!-- SECCIÓN DE BENEFICIOS -->
+    <section class="services">
+        <h2 class="section-title">¿Qué ofrezco?</h2>
+        <p class="section-subtitle">Todo lo necesario para que tu marca tenga una presencia digital impecable y profesional.</p>
+        
+        <div class="grid-services">
+            <div class="card">
+                <span class="card-icon">🎨</span>
+                <h3>Diseño a la Medida</h3>
+                <p>Sitios web únicos creados exclusivamente para tu marca. Sin plantillas aburridas, totalmente personalizados.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">📱</span>
+                <h3>100% Adaptable a Móviles</h3>
+                <p>Tu página se verá espectacular y cargará fluidamente desde cualquier smartphone, tablet o computadora.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🚀</span>
+                <h3>Optimización y Velocidad</h3>
+                <p>Código limpio y optimizado para que tu web cargue en menos de 2 segundos y ganes posiciones en Google.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE NUESTRO EQUIPO / FUNDADORES -->
+    <section class="team-section">
+        <h2 class="section-title">Expertos Detrás de tu Proyecto</h2>
+        <p class="section-subtitle">Somos profesionales dedicados a transformar tus ideas en herramientas digitales que generen dinero.</p>
+        
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar">👨‍💻</div>
+                <h3>Andres Felipe Cubillos Romero</h3>
+                <p>Especialista en Desarrollo & Código</p>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">👨‍🎨</div>
+                <h3>Juan Pablo Martinez Cubillos</h3>
+                <p>Especialista en Diseño & Estrategia Digital</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CONTACTO FINAL -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2>¿Listo para dar el gran salto digital?</h2>
+            <p>Hablemos de tu proyecto. Cuéntame tu idea y te daré una propuesta personalizada sin ningún compromiso.</p>
+            <!-- Botón de WhatsApp estilizado abajo -->
+            <a href="https://wa.me/573124179844?text=%C2%A1Hola%20Andres%20y%20Juan%20Pablo!%20Me%20interesa%20cotizar%20una%20p%C3%A1gina%20web%20con%20ustedes." target="_blank" class="phone-link">💬 Chatear por WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>&copy; 2026 WebCraft. Creado con pasión por el desarrollo web profesional.</p>
+    </footer>
+
+</body>
+</html>
